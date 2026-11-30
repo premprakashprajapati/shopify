@@ -1,0 +1,101 @@
+{%- doc -%}
+  Renders optional decorative images (e.g. line-art flowers) in the top-left and
+  top-right corners of a section. Each side uses the merchant-selected image first,
+  then falls back to a file name from the theme's assets folder.
+
+  The parent element must be `position: relative` (all `.section` elements are).
+
+  @param {object} settings - Section settings with decor_left_image, decor_left_asset,
+    decor_left_offset, decor_right_image, decor_right_asset, decor_right_offset
+
+  @example
+  {% render 'section-decorations', settings: section.settings %}
+{%- enddoc -%}
+
+{%- liquid
+  assign has_left = false
+  if settings.decor_left_image != blank or settings.decor_left_asset != blank
+    assign has_left = true
+  endif
+
+  assign has_right = false
+  if settings.decor_right_image != blank or settings.decor_right_asset != blank
+    assign has_right = true
+  endif
+-%}
+
+{%- if has_left or has_right -%}
+  <div class="section-decorations" aria-hidden="true">
+    {%- if has_left -%}
+      <div
+        class="section-decorations__item section-decorations__item--left"
+        style="--decor-offset: {{ settings.decor_left_offset | default: 0 }}px;"
+      >
+        {%- if settings.decor_left_image != blank -%}
+          {{ settings.decor_left_image | image_url: width: 400 | image_tag: alt: '', loading: 'lazy' }}
+        {%- else -%}
+          <img src="{{ settings.decor_left_asset | asset_url }}" alt="" loading="lazy" width="294" height="292">
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if has_right -%}
+      <div
+        class="section-decorations__item section-decorations__item--right"
+        style="--decor-offset: {{ settings.decor_right_offset | default: 0 }}px;"
+      >
+        {%- if settings.decor_right_image != blank -%}
+          {{ settings.decor_right_image | image_url: width: 500 | image_tag: alt: '', loading: 'lazy' }}
+        {%- else -%}
+          <img src="{{ settings.decor_right_asset | asset_url }}" alt="" loading="lazy" width="434" height="332">
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .section-decorations {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+
+    /* Span every grid column so positioning is relative to the full section */
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+  }
+
+  .section-decorations__item {
+    position: absolute;
+    top: var(--decor-offset, 0);
+    width: clamp(70px, 9vw, 150px);
+  }
+
+  .section-decorations__item--left {
+    left: 1%;
+  }
+
+  .section-decorations__item--right {
+    right: 0;
+    width: clamp(100px, 12vw, 220px);
+  }
+
+  .section-decorations__item img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .section-decorations ~ * {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media screen and (max-width: 749px) {
+    .section-decorations__item {
+      opacity: 0.6;
+    }
+  }
+{% endstylesheet %}
