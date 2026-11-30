@@ -63,8 +63,8 @@
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <div
-  class="slideshow-section spacing-style section {{ section_width_class }} color-{{ section.settings.color_scheme }} disable-section-top-offset"
-  style="{% render 'spacing-padding', settings: section.settings %}; --slideshow-gap: {{ section.settings.slideshow_gap }}px;{% if rounded_slide_corners %} --corner-radius: {{ section.settings.corner_radius }}px;{% endif %}"
+  class="slideshow-section spacing-style section {{ section_width_class }} color-{{ section.settings.color_scheme }} disable-section-top-offset{% if section.settings.dots_style == 'pill' %} slideshow-section--dots-pill{% endif %}"
+  style="{% render 'spacing-padding', settings: section.settings %}; --slideshow-gap: {{ section.settings.slideshow_gap }}px; --dots-pill-background: {{ section.settings.dots_pill_color }}; --dots-active-color: {{ section.settings.dots_active_color }};{% if rounded_slide_corners %} --corner-radius: {{ section.settings.corner_radius }}px;{% endif %}"
 >
   {% render 'slideshow',
     class: slideshow_class,
@@ -81,6 +81,30 @@
 </div>
 
 {% stylesheet %}
+  .slideshow-section--dots-pill {
+    slideshow-controls:has(.slideshow-controls__dots) {
+      mix-blend-mode: normal;
+    }
+
+    .slideshow-controls__dots {
+      gap: 0.75rem;
+      padding: 0.5rem 1rem;
+      background-color: var(--dots-pill-background);
+
+      button {
+        --size: 0.75rem;
+        --color: transparent;
+        --color-hover: rgb(255 255 255 / 40%);
+        --color-active: var(--dots-active-color);
+
+        &::after,
+        &[aria-selected='true']::after {
+          box-shadow: inset 0 0 0 1.5px var(--dots-active-color);
+        }
+      }
+    }
+  }
+
   .slideshow-section {
     slideshow-arrows .slideshow-control:first-of-type {
       margin-inline-start: var(--padding-xs);
@@ -262,6 +286,10 @@
         {
           "value": "large",
           "label": "t:options.large"
+        },
+        {
+          "value": "full_screen",
+          "label": "Full screen"
         }
       ],
       "default": "medium",
@@ -361,6 +389,37 @@
         }
       ],
       "default": "dots"
+    },
+    {
+      "type": "select",
+      "id": "dots_style",
+      "label": "Dots style",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:options.default"
+        },
+        {
+          "value": "pill",
+          "label": "Pill"
+        }
+      ],
+      "default": "default",
+      "visible_if": "{{ section.settings.slideshow_controls_style == 'dots' }}"
+    },
+    {
+      "type": "color",
+      "id": "dots_pill_color",
+      "label": "Pill background",
+      "default": "#4f7551",
+      "visible_if": "{{ section.settings.slideshow_controls_style == 'dots' and section.settings.dots_style == 'pill' }}"
+    },
+    {
+      "type": "color",
+      "id": "dots_active_color",
+      "label": "Dot color",
+      "default": "#f6f1e7",
+      "visible_if": "{{ section.settings.slideshow_controls_style == 'dots' and section.settings.dots_style == 'pill' }}"
     },
     {
       "type": "checkbox",

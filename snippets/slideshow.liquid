@@ -48,6 +48,9 @@
     when 'large'
       assign slide_min_height = slide_min_height | replace: 'auto', '25rem'
       assign slide_min_height_desktop = slide_min_height_desktop | replace: 'auto', '45rem'
+    when 'full_screen'
+      assign slide_min_height = slide_min_height | replace: 'auto', 'calc(85svh - var(--header-group-height, 0px))'
+      assign slide_min_height_desktop = slide_min_height_desktop | replace: 'auto', 'calc(100svh - var(--header-group-height, 0px))'
   endcase
 
   case slide_position

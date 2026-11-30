@@ -46,6 +46,7 @@
     assign inverse_logo_width = settings.logo_height | times: inverse_logo.aspect_ratio | ceil
     assign inverse_logo_width_mobile = settings.logo_height_mobile | times: inverse_logo.aspect_ratio | ceil
     assign logo_style = '--header-logo-image-width: ' | append: logo_width | append: 'px;' | append: '--header-logo-image-width-mobile: ' | append: logo_width_mobile | append: 'px; --header-logo-image-height: ' | append: settings.logo_height | append: 'px; --header-logo-image-height-mobile: ' | append: settings.logo_height_mobile | append: 'px;'
+    assign fallback_logo_style = '--header-logo-image-width: auto; --header-logo-image-width-mobile: auto; --header-logo-image-height: ' | append: settings.logo_height | append: 'px; --header-logo-image-height-mobile: ' | append: settings.logo_height_mobile | append: 'px;'
     assign inverse_logo_style = '--header-logo-image-width: ' | append: inverse_logo_width | append: 'px;' | append: '--header-logo-image-width-mobile: ' | append: inverse_logo_width_mobile | append: 'px; --header-logo-image-height: ' | append: settings.logo_height | append: 'px; --header-logo-image-height-mobile: ' | append: settings.logo_height_mobile | append: 'px;'
   %}
 
@@ -53,13 +54,24 @@
     class="header-logo__image-container header-logo__image-container--original"
     data-testid="header-logo"
   >
-    {% render 'image',
-      image: settings.logo,
-      class: 'header-logo__image',
-      height: settings.logo_height,
-      text_fallback: shop.name,
-      style: logo_style
-    %}
+    {% if settings.logo == blank and block_settings.fallback_logo_asset != blank %}
+      <img
+        src="{{ block_settings.fallback_logo_asset | asset_url }}"
+        alt="{{ shop.name | escape }}"
+        class="header-logo__image"
+        style="{{ fallback_logo_style }}"
+        width="{{ settings.logo_height | times: 268 | divided_by: 420 }}"
+        height="{{ settings.logo_height }}"
+      >
+    {% else %}
+      {% render 'image',
+        image: settings.logo,
+        class: 'header-logo__image',
+        height: settings.logo_height,
+        text_fallback: shop.name,
+        style: logo_style
+      %}
+    {% endif %}
   </span>
 
   {% if use_inverse_logo %}
@@ -67,13 +79,24 @@
       class="header-logo__image-container header-logo__image-container--inverse"
       data-testid="header-logo-inverse"
     >
-      {% render 'image',
-        image: inverse_logo,
-        class: 'header-logo__image',
-        height: settings.logo_height,
-        text_fallback: shop.name,
-        style: inverse_logo_style
-      %}
+      {% if inverse_logo == blank and block_settings.fallback_logo_inverse_asset != blank %}
+        <img
+          src="{{ block_settings.fallback_logo_inverse_asset | asset_url }}"
+          alt="{{ shop.name | escape }}"
+          class="header-logo__image"
+          style="{{ fallback_logo_style }}"
+          width="{{ settings.logo_height | times: 268 | divided_by: 420 }}"
+          height="{{ settings.logo_height }}"
+        >
+      {% else %}
+        {% render 'image',
+          image: inverse_logo,
+          class: 'header-logo__image',
+          height: settings.logo_height,
+          text_fallback: shop.name,
+          style: inverse_logo_style
+        %}
+      {% endif %}
     </span>
   {% endif %}
 </a>
@@ -148,6 +171,18 @@
     {
       "type": "paragraph",
       "content": "t:content.edit_logo_in_theme_settings"
+    },
+    {
+      "type": "text",
+      "id": "fallback_logo_asset",
+      "label": "Fallback logo (theme file)",
+      "info": "File name from the theme's assets folder. Used only when no logo is set in theme settings."
+    },
+    {
+      "type": "text",
+      "id": "fallback_logo_inverse_asset",
+      "label": "Fallback inverse logo (theme file)",
+      "info": "Used on transparent headers when no inverse logo is set in theme settings."
     },
     {
       "type": "header",

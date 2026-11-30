@@ -27,6 +27,20 @@
     aria-hidden="{% if block_index == 0 %}false{% else %}true{% endif %}"
   >
     <p class="announcement-bar__text">
+      {%- if block_settings.icon != blank -%}
+        {%- assign icon_style = '--announcement-icon-size: ' | append: block_settings.icon_size | append: 'px;' -%}
+        {{-
+          block_settings.icon
+          | image_url: width: 80
+          | image_tag:
+            class: 'announcement-bar__icon',
+            alt: '',
+            loading: 'lazy',
+            width: block_settings.icon_size,
+            height: block_settings.icon_size,
+            style: icon_style
+        -}}
+      {%- endif -%}
       {{ block.settings.text }}
     </p>
 
@@ -44,6 +58,15 @@
 {%- endunless -%}
 
 {% stylesheet %}
+  .announcement-bar__icon {
+    display: inline-block;
+    width: var(--announcement-icon-size, 20px);
+    height: var(--announcement-icon-size, 20px);
+    object-fit: contain;
+    vertical-align: middle;
+    margin-inline-end: 0.5em;
+  }
+
   .text-block:not(.text-block--full-width).rte,
   .text-block:not(.text-block--full-width).paragraph {
     /* Safari doesn't support pretty, so fallback to balance */
@@ -129,6 +152,22 @@
       "type": "url",
       "id": "link",
       "label": "t:settings.link"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "Icon"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon size",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ block.settings.icon != blank }}"
     },
     {
       "type": "header",

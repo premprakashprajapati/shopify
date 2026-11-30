@@ -83,6 +83,19 @@
           | video_tag: poster: nil, autoplay: true, loop: true, controls: false, muted: true, class: 'slide__video'
         }}
       {%- endif -%}
+    {%- elsif block_settings.fallback_image_asset != blank -%}
+      <img
+        src="{{ block_settings.fallback_image_asset | asset_url }}"
+        alt=""
+        class="slide__image"
+        width="1920"
+        height="1009"
+        {% if block_index == 0 and section_index == 1 %}
+          fetchpriority="high"
+        {% else %}
+          loading="lazy"
+        {% endif %}
+      >
     {%- else -%}
       {%- liquid
         assign modulo_result = block_index | modulo: 2
@@ -93,7 +106,7 @@
     {%- endif -%}
   </div>
   <div
-    class="spacing-style slide__content{% if block_settings.inherit_color_scheme == false %} color-{{ block_settings.color_scheme }}{% endif %}{% if preview_image or block_settings.toggle_overlay %} background-transparent{% endif %}"
+    class="spacing-style slide__content{% if block_settings.content_page_width %} slide__content--page-width{% endif %}{% if block_settings.inherit_color_scheme == false %} color-{{ block_settings.color_scheme }}{% endif %}{% if preview_image or block_settings.toggle_overlay %} background-transparent{% endif %}"
     style="{% render 'spacing-style', settings: block_settings %}"
     {{ block.shopify_attributes }}
   >
@@ -133,6 +146,11 @@
 
   .slide__content > * {
     margin: auto;
+  }
+
+  .slide__content--page-width > .group-block-content {
+    width: 100%;
+    max-width: var(--full-page-grid-central-column-width, var(--page-width));
   }
 
   .slide__content.background-transparent {
@@ -230,6 +248,18 @@
     {
       "type": "header",
       "content": "t:content.layout"
+    },
+    {
+      "type": "text",
+      "id": "fallback_image_asset",
+      "label": "Fallback theme image",
+      "info": "File name from the theme's assets folder. Used only when no image is selected above."
+    },
+    {
+      "type": "checkbox",
+      "id": "content_page_width",
+      "label": "Align content with page width",
+      "default": false
     },
     {
       "type": "select",
