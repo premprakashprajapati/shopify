@@ -50,12 +50,12 @@
       "name": "t:names.announcement_bar",
       "settings": {
         "speed": 5,
+        "arrows_near_text": true,
         "section_width": "page-width",
         "color_scheme": "scheme-green",
         "divider_width": 0,
         "padding-block-start": 16,
-        "padding-block-end": 16,
-        "arrows_near_text": true
+        "padding-block-end": 16
       }
     },
     "header_section": {
@@ -65,13 +65,13 @@
           "type": "_header-logo",
           "static": true,
           "settings": {
+            "fallback_logo_asset": "logo-niomi-green.png",
+            "fallback_logo_inverse_asset": "logo-niomi-white.png",
             "hide_logo_on_home_page": false,
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0,
-            "fallback_logo_asset": "logo-niomi-green.png",
-            "fallback_logo_inverse_asset": "logo-niomi-white.png"
+            "padding-inline-end": 0
           },
           "blocks": {}
         },
@@ -79,7 +79,7 @@
           "type": "_header-menu",
           "static": true,
           "settings": {
-            "menu": "main-menu",
+            "menu": "new-menu",
             "color_scheme": "",
             "type_font_primary_size": "1rem",
             "menu_font_style": "inverse",
