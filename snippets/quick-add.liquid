@@ -29,7 +29,7 @@
 %}
 
 <quick-add-component
-  class="quick-add color-{{ color_scheme }} "
+  class="quick-add color-{{ color_scheme }}{% if settings.quick_add_always_visible %} quick-add--always-visible{% endif %}"
   ref="quickAdd"
   data-product-title="{{ product.title }}"
   data-quick-add-button="{{ quick_add_button }}"
@@ -140,6 +140,12 @@
 
   product-card:is(:hover, :focus-within) .quick-add__button {
     opacity: 1;
+  }
+
+  .quick-add--always-visible .quick-add__button {
+    @media screen and (min-width: 750px) {
+      opacity: 1;
+    }
   }
 
   .quick-add__button {

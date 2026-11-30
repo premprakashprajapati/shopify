@@ -2082,6 +2082,14 @@
         "visible_if": "{{ settings.quick_add == true }}"
       },
       {
+        "type": "checkbox",
+        "id": "quick_add_always_visible",
+        "label": "Always show quick add button",
+        "info": "When off, the button appears on hover.",
+        "default": false,
+        "visible_if": "{{ settings.quick_add == true }}"
+      },
+      {
         "type": "color_scheme",
         "id": "quick_add_color_scheme",
         "label": "t:settings.quick_add_colors",

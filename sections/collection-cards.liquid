@@ -115,7 +115,7 @@
     font-family: var(--font-body--family);
     font-size: 0.875rem;
     letter-spacing: 0.06em;
-    color: var(--color-foreground);
+    color: var(--color-foreground-heading);
   }
 
   .collection-cards__heading {
@@ -394,6 +394,16 @@
       "default": 100
     },
     {
+      "type": "range",
+      "id": "decor_left_width",
+      "label": "Left decoration size",
+      "min": 60,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 150
+    },
+    {
       "type": "image_picker",
       "id": "decor_right_image",
       "label": "Right decoration"
@@ -413,6 +423,16 @@
       "step": 10,
       "unit": "px",
       "default": 0
+    },
+    {
+      "type": "range",
+      "id": "decor_right_width",
+      "label": "Right decoration size",
+      "min": 60,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 220
     },
     {
       "type": "header",

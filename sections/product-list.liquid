@@ -20,6 +20,8 @@
     {% render 'gap-style', value: section.settings.gap %}
   "
 >
+  {% render 'section-decorations', settings: section.settings %}
+
   <div class="section-resource-list__header">
     {%- content_for 'block', type: '_product-list-content', id: 'static-header' -%}
   </div>
@@ -316,6 +318,72 @@
       "id": "color_scheme",
       "label": "t:settings.color_scheme",
       "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Decorations"
+    },
+    {
+      "type": "image_picker",
+      "id": "decor_left_image",
+      "label": "Left decoration"
+    },
+    {
+      "type": "text",
+      "id": "decor_left_asset",
+      "label": "Left decoration fallback (theme file)",
+      "info": "File name from the theme's assets folder. Used only when no image is selected above."
+    },
+    {
+      "type": "range",
+      "id": "decor_left_offset",
+      "label": "Left decoration top offset",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "decor_left_width",
+      "label": "Left decoration size",
+      "min": 60,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 150
+    },
+    {
+      "type": "image_picker",
+      "id": "decor_right_image",
+      "label": "Right decoration"
+    },
+    {
+      "type": "text",
+      "id": "decor_right_asset",
+      "label": "Right decoration fallback (theme file)",
+      "info": "File name from the theme's assets folder. Used only when no image is selected above."
+    },
+    {
+      "type": "range",
+      "id": "decor_right_offset",
+      "label": "Right decoration top offset",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "decor_right_width",
+      "label": "Right decoration size",
+      "min": 60,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 220
     },
     {
       "type": "header",

@@ -6,7 +6,8 @@
   The parent element must be `position: relative` (all `.section` elements are).
 
   @param {object} settings - Section settings with decor_left_image, decor_left_asset,
-    decor_left_offset, decor_right_image, decor_right_asset, decor_right_offset
+    decor_left_offset, decor_left_width, decor_right_image, decor_right_asset,
+    decor_right_offset, decor_right_width
 
   @example
   {% render 'section-decorations', settings: section.settings %}
@@ -29,7 +30,7 @@
     {%- if has_left -%}
       <div
         class="section-decorations__item section-decorations__item--left"
-        style="--decor-offset: {{ settings.decor_left_offset | default: 0 }}px;"
+        style="--decor-offset: {{ settings.decor_left_offset | default: 0 }}px; --decor-size: {{ settings.decor_left_width | default: 150 }};"
       >
         {%- if settings.decor_left_image != blank -%}
           {{ settings.decor_left_image | image_url: width: 400 | image_tag: alt: '', loading: 'lazy' }}
@@ -42,7 +43,7 @@
     {%- if has_right -%}
       <div
         class="section-decorations__item section-decorations__item--right"
-        style="--decor-offset: {{ settings.decor_right_offset | default: 0 }}px;"
+        style="--decor-offset: {{ settings.decor_right_offset | default: 0 }}px; --decor-size: {{ settings.decor_right_width | default: 220 }};"
       >
         {%- if settings.decor_right_image != blank -%}
           {{ settings.decor_right_image | image_url: width: 500 | image_tag: alt: '', loading: 'lazy' }}
@@ -70,7 +71,9 @@
   .section-decorations__item {
     position: absolute;
     top: var(--decor-offset, 0);
-    width: clamp(70px, 9vw, 150px);
+
+    /* Designed at 1920px wide: scale down with the viewport, never below 60px */
+    width: max(60px, min(calc(var(--decor-size) * 1px), calc(var(--decor-size) * 100vw / 1920)));
   }
 
   .section-decorations__item--left {
@@ -79,7 +82,6 @@
 
   .section-decorations__item--right {
     right: 0;
-    width: clamp(100px, 12vw, 220px);
   }
 
   .section-decorations__item img {
