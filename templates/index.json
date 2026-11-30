@@ -1037,6 +1037,45 @@
         "padding-block-start": 86,
         "padding-block-end": 100
       }
+    },
+    "about_story": {
+      "type": "about-story",
+      "name": "About us",
+      "settings": {
+        "image_asset": "about-main.jpg",
+        "subheading": "About us",
+        "heading": "Niomi Couture",
+        "text": "<p>Niomi Couture is an ethnic brand that offers traditional Indian fashion  and lifestyle products with a tint of modernity. We aim to provide the  best-in-class ethnic wear shopping experience to you by premium and  luxury Indian ethnic products, on-demand customization, superior  customer experience, and thriving on long-term relationships embedded  with trust and dependability.</p>",
+        "quote": "\"when you think of fashion, we hope you think of Niomi Couture !!\"",
+        "quote_font": "Great Vibes",
+        "side_image_asset": "about-store-visit.jpg",
+        "frame_color": "#e6e1c5",
+        "flower_asset": "decor-flower-beige.png",
+        "illustration_asset": "illus-skyline.png",
+        "color_scheme": "scheme-brand",
+        "panel_color": "#faf9f5",
+        "panel_width": 78,
+        "padding-block-start": 130,
+        "padding-block-end": 130
+      }
+    },
+    "store_highlight": {
+      "type": "store-highlight",
+      "name": "Our store",
+      "settings": {
+        "image_asset": "store-ahmedabad.jpg",
+        "subheading": "Our Store",
+        "heading": "Ahmedabad",
+        "address": "<p>A-302, Shivalik Plaza, SG Highway, Thaltej, Ahmedabad, Gujarat 380054, India</p>",
+        "button_label": "Get Location",
+        "button_link": "https://www.google.com/maps/search/?api=1&query=Shivalik+Plaza+SG+Highway+Thaltej+Ahmedabad",
+        "open_in_new_tab": true,
+        "left_asset": "illus-city-gate.png",
+        "right_asset": "illus-sewing.png",
+        "color_scheme": "scheme-brand",
+        "padding-block-start": 100,
+        "padding-block-end": 100
+      }
     }
   },
   "order": [
@@ -1044,6 +1083,8 @@
     "trending_collection",
     "icon_features",
     "product_list_fa6P9H",
+    "about_story",
+    "store_highlight",
     "1767097192fda99ac3",
     "177934578296494d76"
   ]

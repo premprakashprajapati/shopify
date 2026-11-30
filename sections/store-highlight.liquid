@@ -1,0 +1,317 @@
+{%- assign s = section.settings -%}
+
+<div class="section-background color-{{ s.color_scheme }}"></div>
+<div
+  class="store-highlight section section--page-width spacing-style color-{{ s.color_scheme }}"
+  style="{% render 'spacing-padding', settings: s %}"
+>
+  <div class="store-highlight__art" aria-hidden="true">
+    {%- if s.left_image != blank -%}
+      {{ s.left_image | image_url: width: 800 | image_tag: alt: '', loading: 'lazy', class: 'store-highlight__left' }}
+    {%- elsif s.left_asset != blank -%}
+      <img src="{{ s.left_asset | asset_url }}" alt="" class="store-highlight__left" width="374" height="324" loading="lazy">
+    {%- endif -%}
+
+    {%- if s.right_image != blank -%}
+      {{ s.right_image | image_url: width: 800 | image_tag: alt: '', loading: 'lazy', class: 'store-highlight__right' }}
+    {%- elsif s.right_asset != blank -%}
+      <img src="{{ s.right_asset | asset_url }}" alt="" class="store-highlight__right" width="400" height="614" loading="lazy">
+    {%- endif -%}
+  </div>
+
+  <div class="store-highlight__inner">
+    <div class="store-highlight__media">
+      {%- if s.image != blank -%}
+        {{
+          s.image
+          | image_url: width: 1000
+          | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width: 750px) 489px, 100vw', loading: 'lazy'
+        }}
+      {%- elsif s.image_asset != blank -%}
+        <img src="{{ s.image_asset | asset_url }}" alt="{{ s.heading | escape }}" width="489" height="489" loading="lazy">
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'store-highlight__placeholder' }}
+      {%- endif -%}
+    </div>
+
+    <div class="store-highlight__content">
+      {%- if s.subheading != blank -%}
+        <p class="store-highlight__subheading">{{ s.subheading }}</p>
+      {%- endif -%}
+      {%- if s.heading != blank -%}
+        <h2 class="store-highlight__heading">{{ s.heading }}</h2>
+      {%- endif -%}
+      {%- if s.address != blank -%}
+        <div class="store-highlight__address">{{ s.address }}</div>
+      {%- endif -%}
+      {%- if s.button_label != blank -%}
+        <a
+          class="store-highlight__button"
+          {% if s.button_link != blank %}
+            href="{{ s.button_link }}"
+          {% else %}
+            role="link" aria-disabled="true"
+          {% endif %}
+          {% if s.open_in_new_tab %}
+            target="_blank" rel="noopener noreferrer"
+          {% endif %}
+        >
+          {{- s.button_label -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .store-highlight {
+    overflow: hidden;
+  }
+
+  .store-highlight__art {
+    position: absolute;
+    inset: 0;
+    grid-column: 1 / -1;
+    pointer-events: none;
+  }
+
+  .store-highlight__left,
+  .store-highlight__right {
+    position: absolute;
+    bottom: 0;
+    height: auto;
+  }
+
+  .store-highlight__left {
+    left: 0;
+    width: clamp(140px, 19.5vw, 374px);
+  }
+
+  .store-highlight__right {
+    right: 0;
+    width: clamp(140px, 21vw, 400px);
+  }
+
+  .store-highlight__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+  }
+
+  .store-highlight__media {
+    flex: 0 0 auto;
+    width: min(489px, 42%);
+    aspect-ratio: 1;
+  }
+
+  .store-highlight__media img,
+  .store-highlight__media svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .store-highlight__placeholder {
+    background-color: rgb(var(--color-foreground-rgb) / 0.06);
+  }
+
+  .store-highlight__content {
+    flex: 0 1 320px;
+  }
+
+  .store-highlight__subheading {
+    margin: 0 0 12px;
+    font-family: var(--font-body--family);
+    font-size: 0.9375rem;
+    letter-spacing: 0.08em;
+    color: var(--color-foreground-heading);
+  }
+
+  .store-highlight__heading {
+    margin: 0 0 26px;
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: clamp(1.625rem, 2vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-foreground-heading);
+  }
+
+  .store-highlight__address {
+    font-family: var(--font-body--family);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-foreground);
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .store-highlight__button {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 14px 30px;
+    font-family: var(--font-body--family);
+    font-size: 0.9375rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-primary-button-text);
+    background-color: var(--color-primary-button-background);
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.88;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .store-highlight__inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 32px;
+    }
+
+    .store-highlight__media {
+      width: 100%;
+    }
+
+    .store-highlight__content {
+      flex: none;
+      padding-bottom: 60px;
+    }
+
+    .store-highlight__left,
+    .store-highlight__right {
+      opacity: 0.5;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Store highlight",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Fallback image (theme file)",
+      "info": "File name from the theme's assets folder. Used only when no image is selected above."
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Our Store"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "City name"
+    },
+    {
+      "type": "richtext",
+      "id": "address",
+      "label": "Address",
+      "default": "<p>Add your store address</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Get location"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "For example, a Google Maps link to your store."
+    },
+    {
+      "type": "checkbox",
+      "id": "open_in_new_tab",
+      "label": "Open link in new tab",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Decorations"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Bottom-left illustration"
+    },
+    {
+      "type": "text",
+      "id": "left_asset",
+      "label": "Bottom-left illustration fallback (theme file)"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right illustration"
+    },
+    {
+      "type": "text",
+      "id": "right_asset",
+      "label": "Right illustration fallback (theme file)"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Store highlight"
+    }
+  ]
+}
+{% endschema %}
