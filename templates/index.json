@@ -1076,6 +1076,139 @@
         "padding-block-start": 100,
         "padding-block-end": 100
       }
+    },
+    "exhibitions": {
+      "type": "exhibitions-carousel",
+      "name": "Curated exhibitions",
+      "blocks": {
+        "exhibition_thread_of_heritage": {
+          "type": "exhibition",
+          "settings": {
+            "image_asset": "exhibition-thread-of-heritage.jpg",
+            "status": "past",
+            "title": "Thread of Heritage",
+            "date": "15 - 20 June, 2026",
+            "location": "Gujarat University Convention & Exhibition Centre, Near Helmet Circle, Navrangpura, Ahmedabad, Gujarat",
+            "link_label": "View Exhibition",
+            "link": ""
+          }
+        },
+        "exhibition_summer_edit_26": {
+          "type": "exhibition",
+          "settings": {
+            "image_asset": "exhibition-summer-edit-26.jpg",
+            "status": "ongoing",
+            "title": "Summer Edit’s 26",
+            "date": "06 - 11 July, 2026",
+            "location": "YMCA International Centre, SG Highway, Opp. Divya Bhaskar Press, Ahmedabad, Gujarat",
+            "link_label": "View Exhibition",
+            "link": ""
+          }
+        },
+        "exhibition_the_handloom_affair": {
+          "type": "exhibition",
+          "settings": {
+            "image_asset": "exhibition-the-handloom-affair.jpg",
+            "status": "upcoming",
+            "title": "The Handloom Affair",
+            "date": "10 - 15 August, 2026",
+            "location": "Karnavati Club Convention Centre, SG Highway, Near Prahlad Nagar Garden, Satellite, Ahmedabad, Gujarat",
+            "link_label": "View Exhibition",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "exhibition_thread_of_heritage",
+        "exhibition_summer_edit_26",
+        "exhibition_the_handloom_affair"
+      ],
+      "settings": {
+        "subheading": "Experience the",
+        "heading": "Curated Exhibitions",
+        "columns": 3,
+        "label_past": "Past",
+        "label_ongoing": "Ongoing",
+        "label_upcoming": "Upcoming",
+        "color_scheme": "scheme-features",
+        "shadow_color": "#e6e1c5",
+        "padding-block-start": 100,
+        "padding-block-end": 100
+      }
+    },
+    "instagram": {
+      "type": "instagram-gallery",
+      "name": "Instagram",
+      "blocks": {
+        "post_1": {
+          "type": "post",
+          "settings": {
+            "image_asset": "instagram-1.jpg",
+            "link": ""
+          }
+        },
+        "post_2": {
+          "type": "post",
+          "settings": {
+            "image_asset": "instagram-2.jpg",
+            "link": ""
+          }
+        },
+        "post_3": {
+          "type": "post",
+          "settings": {
+            "image_asset": "instagram-3.jpg",
+            "link": ""
+          }
+        },
+        "post_4": {
+          "type": "post",
+          "settings": {
+            "image_asset": "instagram-4.jpg",
+            "link": ""
+          }
+        },
+        "post_5": {
+          "type": "post",
+          "settings": {
+            "image_asset": "instagram-5.jpg",
+            "link": ""
+          }
+        },
+        "post_6": {
+          "type": "post",
+          "settings": {
+            "image_asset": "instagram-6.jpg",
+            "link": ""
+          }
+        },
+        "post_7": {
+          "type": "post",
+          "settings": {
+            "image_asset": "instagram-7.jpg",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "post_1",
+        "post_2",
+        "post_3",
+        "post_4",
+        "post_5",
+        "post_6",
+        "post_7"
+      ],
+      "settings": {
+        "subheading": "Follow us",
+        "heading": "@niomicouture",
+        "profile_url": "https://www.instagram.com/niomicouture/",
+        "columns": 7,
+        "corner_radius": 4,
+        "color_scheme": "scheme-brand",
+        "padding-block-start": 100,
+        "padding-block-end": 100
+      }
     }
   },
   "order": [
@@ -1085,6 +1218,8 @@
     "product_list_fa6P9H",
     "about_story",
     "store_highlight",
+    "exhibitions",
+    "instagram",
     "1767097192fda99ac3",
     "177934578296494d76"
   ]
