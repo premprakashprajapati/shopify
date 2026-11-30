@@ -146,7 +146,8 @@
         "color_scheme": "scheme-1",
         "padding-block-start": 30,
         "padding-block-end": 30
-      }
+      },
+      "disabled": true
     },
     "footer_utilities_jLGE8U": {
       "type": "footer-utilities",
@@ -201,10 +202,124 @@
         "color_scheme": "",
         "padding-block-start": 20,
         "padding-block-end": 48
+      },
+      "disabled": true
+    },
+    "trust_badges": {
+      "type": "trust-badges",
+      "name": "Trust badges",
+      "blocks": {
+        "badge_delivery": {
+          "type": "badge",
+          "settings": {
+            "icon_asset": "trust-delivery.png",
+            "title": "Nationwide Delivery",
+            "text": "Fast delivery across India."
+          }
+        },
+        "badge_secure": {
+          "type": "badge",
+          "settings": {
+            "icon_asset": "trust-secure.png",
+            "title": "Secured Deposit",
+            "text": "100% Secure Payments"
+          }
+        },
+        "badge_exchange": {
+          "type": "badge",
+          "settings": {
+            "icon_asset": "trust-exchange.png",
+            "title": "Easy Exchange",
+            "text": "Enjoy Hassle free exchanges."
+          }
+        },
+        "badge_trusted": {
+          "type": "badge",
+          "settings": {
+            "icon_asset": "trust-trusted.png",
+            "title": "Trusted By Customers",
+            "text": "Loved by customers nationwide."
+          }
+        }
+      },
+      "block_order": [
+        "badge_delivery",
+        "badge_secure",
+        "badge_exchange",
+        "badge_trusted"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "show_divider": true,
+        "divider_color": "#f4f1e6",
+        "padding-block-start": 60,
+        "padding-block-end": 0
+      }
+    },
+    "site_footer": {
+      "type": "site-footer",
+      "name": "Site footer",
+      "blocks": {
+        "links_trending": {
+          "type": "links",
+          "settings": {
+            "heading": "Trending Collections",
+            "menu": "",
+            "fallback_links": "Linen Thread Collection | /collections/linen-thread-collection\nMahek Collection | /collections/mahek-collection\nJute Simmer Collection | /collections/jute-simmer-collection\nColor block Collection | /collections/color-block-collection"
+          }
+        },
+        "links_about": {
+          "type": "links",
+          "settings": {
+            "heading": "About Us",
+            "menu": "",
+            "fallback_links": "About Us | /pages/about-us\nTerms & Conditions | /policies/terms-of-service\nPrivacy Policy | /policies/privacy-policy\nFAQs | /pages/faqs\nContact Us | /pages/contact"
+          }
+        },
+        "store_info": {
+          "type": "info",
+          "settings": {
+            "heading": "Store Information",
+            "email": "connect@niomicouture.com",
+            "phone": "+91 8888 888 888",
+            "hours": "Mon - Sat  : 10:30 am to 6:30 pm (IST)"
+          }
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Stay in Style",
+            "text": "Subscribe for exclusive offers, new arrivals, and fashion inspiration.",
+            "placeholder": "Enter email here",
+            "button_label": "Subscribe",
+            "success_message": "Thanks for subscribing!"
+          }
+        }
+      },
+      "block_order": [
+        "links_trending",
+        "links_about",
+        "store_info",
+        "newsletter"
+      ],
+      "settings": {
+        "logo_asset": "logo-niomi-green.png",
+        "logo_width": 90,
+        "show_payment_icons": true,
+        "payment_source": "image",
+        "payment_asset": "payment-icons.png",
+        "copyright": "© [year] Niomi Couture, All rights reserved.",
+        "illustration_asset": "footer-illustration.jpg",
+        "pattern_asset": "footer-pattern.jpg",
+        "pattern_height": 54,
+        "color_scheme": "scheme-1",
+        "padding_top": 94
       }
     }
   },
   "order": [
+    "trust_badges",
+    "site_footer",
     "footer_m9NzUG",
     "footer_utilities_jLGE8U"
   ]

@@ -7,6 +7,7 @@
     {% render 'spacing-padding', settings: s %}
     --insta-columns: {{ s.columns }};
     --insta-radius: {{ s.corner_radius }}px;
+    --insta-gap: {{ s.gap }}px;
   "
 >
   <div class="instagram-gallery__inner">
@@ -98,7 +99,7 @@
   .instagram-gallery__grid {
     display: grid;
     grid-template-columns: repeat(var(--insta-columns), minmax(0, 1fr));
-    gap: 11px;
+    gap: var(--insta-gap, 11px);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -209,6 +210,16 @@
       "max": 8,
       "step": 1,
       "default": 7
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between images",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 11
     },
     {
       "type": "range",

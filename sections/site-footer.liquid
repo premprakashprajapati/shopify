@@ -1,0 +1,604 @@
+{%- assign s = section.settings -%}
+
+<div
+  class="site-footer color-{{ s.color_scheme }}"
+  style="
+    --footer-pattern-height: {{ s.pattern_height }}px;
+    --footer-padding-top: {{ s.padding_top }}px;
+  "
+>
+  {%- comment -%} Bottom illustration and pattern strip {%- endcomment -%}
+  <div class="site-footer__art" aria-hidden="true">
+    {%- if s.illustration_image != blank -%}
+      {{ s.illustration_image | image_url: width: 2400 | image_tag: alt: '', loading: 'lazy', class: 'site-footer__illustration', widths: '800, 1200, 1600, 1920, 2400', sizes: '100vw' }}
+    {%- elsif s.illustration_asset != blank -%}
+      <img src="{{ s.illustration_asset | asset_url }}" alt="" class="site-footer__illustration" width="1920" height="425" loading="lazy">
+    {%- endif -%}
+
+    {%- liquid
+      assign pattern_url = ''
+      if s.pattern_image != blank
+        assign pattern_url = s.pattern_image | image_url: width: 2400
+      elsif s.pattern_asset != blank
+        assign pattern_url = s.pattern_asset | asset_url
+      endif
+    -%}
+    {%- if pattern_url != blank -%}
+      <div class="site-footer__pattern" style="background-image: url('{{ pattern_url }}');"></div>
+    {%- endif -%}
+  </div>
+
+  <div class="site-footer__inner page-width-narrow">
+    <div class="site-footer__top">
+      <a class="site-footer__logo" href="{{ routes.root_url }}" style="--footer-logo-width: {{ s.logo_width }}px;">
+        {%- if s.logo != blank -%}
+          {{ s.logo | image_url: width: 400 | image_tag: alt: shop.name, loading: 'lazy' }}
+        {%- elsif s.logo_asset != blank -%}
+          <img src="{{ s.logo_asset | asset_url }}" alt="{{ shop.name | escape }}" width="268" height="420" loading="lazy">
+        {%- else -%}
+          <span class="site-footer__shop-name">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <div class="site-footer__column site-footer__column--{{ block.type }}" {{ block.shopify_attributes }}>
+          {%- if b.heading != blank -%}
+            <h2 class="site-footer__heading">{{ b.heading }}</h2>
+          {%- endif -%}
+
+          {%- case block.type -%}
+            {%- when 'links' -%}
+              <ul class="site-footer__links" role="list">
+                {%- if b.menu != blank and b.menu.links.size > 0 -%}
+                  {%- for link in b.menu.links -%}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                  {%- endfor -%}
+                {%- else -%}
+                  {%- assign lines = b.fallback_links | newline_to_br | split: '<br />' -%}
+                  {%- for line in lines -%}
+                    {%- assign parts = line | strip | split: '|' -%}
+                    {%- assign label = parts[0] | strip -%}
+                    {%- assign url = parts[1] | strip -%}
+                    {%- if label != blank -%}
+                      <li>
+                        {%- if url != blank -%}
+                          <a href="{{ url }}">{{ label }}</a>
+                        {%- else -%}
+                          <span>{{ label }}</span>
+                        {%- endif -%}
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+              </ul>
+
+            {%- when 'info' -%}
+              <ul class="site-footer__links" role="list">
+                {%- if b.email != blank -%}
+                  <li><a href="mailto:{{ b.email }}">{{ b.email }}</a></li>
+                {%- endif -%}
+                {%- if b.phone != blank -%}
+                  <li><a href="tel:{{ b.phone | remove: ' ' }}">{{ b.phone }}</a></li>
+                {%- endif -%}
+                {%- if b.hours != blank -%}
+                  <li><span>{{ b.hours }}</span></li>
+                {%- endif -%}
+              </ul>
+
+            {%- when 'newsletter' -%}
+              {%- if b.text != blank -%}
+                <p class="site-footer__newsletter-text">{{ b.text }}</p>
+              {%- endif -%}
+              {%- assign newsletter_form_id = 'FooterNewsletter-' | append: block.id -%}
+              {%- form 'customer', id: newsletter_form_id, class: 'site-footer__newsletter' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <label class="visually-hidden" for="FooterEmail-{{ block.id }}">{{ b.placeholder }}</label>
+                <input
+                  id="FooterEmail-{{ block.id }}"
+                  type="email"
+                  name="contact[email]"
+                  autocomplete="email"
+                  required
+                  placeholder="{{ b.placeholder }}"
+                >
+                <button type="submit">{{ b.button_label }}</button>
+                {%- if form.posted_successfully? -%}
+                  <p class="site-footer__newsletter-message" role="status">{{ b.success_message }}</p>
+                {%- elsif form.errors -%}
+                  <p class="site-footer__newsletter-message" role="alert">{{ form.errors | default_errors }}</p>
+                {%- endif -%}
+              {%- endform -%}
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="site-footer__bottom">
+      {%- if s.show_payment_icons -%}
+        <div class="site-footer__payments">
+          {%- if s.payment_source == 'store' and shop.enabled_payment_types.size > 0 -%}
+            <ul class="site-footer__payment-list" role="list">
+              {%- for type in shop.enabled_payment_types -%}
+                <li>{{ type | payment_type_svg_tag: class: 'site-footer__payment-icon' }}</li>
+              {%- endfor -%}
+            </ul>
+          {%- elsif s.payment_image != blank -%}
+            {{ s.payment_image | image_url: width: 1100 | image_tag: alt: 'Accepted payment methods', loading: 'lazy', class: 'site-footer__payment-image' }}
+          {%- elsif s.payment_asset != blank -%}
+            <img src="{{ s.payment_asset | asset_url }}" alt="Accepted payment methods" class="site-footer__payment-image" width="517" height="45" loading="lazy">
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if s.copyright != blank -%}
+        {%- assign current_year = 'now' | date: '%Y' -%}
+        <p class="site-footer__copyright">{{ s.copyright | replace: '[year]', current_year }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-background);
+  }
+
+  .site-footer__inner {
+    position: relative;
+    z-index: 1;
+    width: min(100% - var(--page-margin, 16px) * 2, var(--narrow-page-width, 90rem));
+    margin-inline: auto;
+    padding-top: var(--footer-padding-top);
+
+    /* leave room so the illustration sits below the copyright, as in the design */
+    padding-bottom: calc(max(60px, 12.4vw) + var(--footer-pattern-height));
+  }
+
+  .site-footer__art {
+    position: absolute;
+    inset: auto 0 0;
+    pointer-events: none;
+  }
+
+  .site-footer__illustration {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .site-footer__pattern {
+    height: var(--footer-pattern-height);
+    background-repeat: repeat-x;
+    background-size: auto 100%;
+    background-position: center;
+  }
+
+  .site-footer__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .site-footer__logo {
+    flex: 0 0 auto;
+    display: block;
+    width: var(--footer-logo-width);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .site-footer__shop-name {
+    font-size: 1.5rem;
+    color: var(--color-foreground-heading);
+  }
+
+  .site-footer__column--newsletter {
+    flex: 0 1 330px;
+  }
+
+  .site-footer__heading {
+    margin: 0 0 18px;
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: 1.0625rem;
+    letter-spacing: 0.08em;
+    color: #1f2937;
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-body--family);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: #6b7280;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--color-foreground-heading);
+      }
+    }
+  }
+
+  .site-footer__newsletter-text {
+    margin: -4px 0 16px;
+    font-family: var(--font-body--family);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: #6b7280;
+  }
+
+  .site-footer__newsletter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    border: 1px solid #9ca3af;
+    border-bottom-width: 2px;
+    background-color: #fff;
+
+    input[type='email'] {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 44px;
+      padding: 0 14px;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-body--family);
+      font-size: 0.8125rem;
+      color: #1f2937;
+
+      &::placeholder {
+        color: #9ca3af;
+      }
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    button {
+      flex: 0 0 auto;
+      height: 44px;
+      padding: 0 14px;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-body--family);
+      font-size: 0.875rem;
+      color: #1f2937;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--color-foreground-heading);
+      }
+    }
+
+    &:focus-within {
+      border-color: var(--color-foreground-heading);
+    }
+  }
+
+  .site-footer__newsletter-message {
+    flex-basis: 100%;
+    margin: 0;
+    padding: 8px 14px;
+    font-size: 0.8125rem;
+    color: var(--color-foreground-heading);
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 34px;
+    margin-top: 90px;
+  }
+
+  .site-footer__payment-image {
+    display: block;
+    width: min(517px, 100%);
+    height: auto;
+  }
+
+  .site-footer__payment-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__payment-icon {
+    width: 50px;
+    height: 32px;
+  }
+
+  .site-footer__copyright {
+    margin: 0;
+    font-family: var(--font-body--family);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    color: #6b7280;
+    text-align: center;
+  }
+
+  @media screen and (max-width: 989px) {
+    .site-footer__top {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px 24px;
+    }
+
+    .site-footer__logo {
+      grid-column: 1 / -1;
+      width: min(var(--footer-logo-width), 72px);
+    }
+
+    .site-footer__column--newsletter {
+      grid-column: 1 / -1;
+    }
+
+    .site-footer__bottom {
+      margin-top: 50px;
+      gap: 24px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Site footer",
+  "class": "site-footer-section",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "blocks": [
+    {
+      "type": "links",
+      "name": "Link column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "info": "When a menu is selected, its links are shown instead of the links below."
+        },
+        {
+          "type": "textarea",
+          "id": "fallback_links",
+          "label": "Links (used when no menu is selected)",
+          "info": "One link per line, written as: Label | /url"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "name": "Store information",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Store Information"
+        },
+        {
+          "type": "text",
+          "id": "email",
+          "label": "Email"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "Phone"
+        },
+        {
+          "type": "text",
+          "id": "hours",
+          "label": "Opening hours"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Stay in Style"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Subscribe for exclusive offers, new arrivals, and fashion inspiration."
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Email placeholder",
+          "default": "Enter email here"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Subscribe"
+        },
+        {
+          "type": "text",
+          "id": "success_message",
+          "label": "Success message",
+          "default": "Thanks for subscribing!"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "logo_asset",
+      "label": "Fallback logo (theme file)",
+      "info": "File name from the theme's assets folder. Used only when no logo is selected above."
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 40,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 90
+    },
+    {
+      "type": "header",
+      "content": "Payment icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "payment_source",
+      "label": "Icons source",
+      "options": [
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "store",
+          "label": "Store's payment methods"
+        }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_image",
+      "label": "Payment icons image",
+      "visible_if": "{{ section.settings.payment_source == 'image' }}"
+    },
+    {
+      "type": "text",
+      "id": "payment_asset",
+      "label": "Payment icons fallback (theme file)",
+      "visible_if": "{{ section.settings.payment_source == 'image' }}"
+    },
+    {
+      "type": "header",
+      "content": "Copyright"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Copyright text",
+      "info": "Use [year] to insert the current year.",
+      "default": "© [year] All rights reserved."
+    },
+    {
+      "type": "header",
+      "content": "Artwork"
+    },
+    {
+      "type": "image_picker",
+      "id": "illustration_image",
+      "label": "Bottom illustration"
+    },
+    {
+      "type": "text",
+      "id": "illustration_asset",
+      "label": "Bottom illustration fallback (theme file)"
+    },
+    {
+      "type": "image_picker",
+      "id": "pattern_image",
+      "label": "Bottom pattern strip"
+    },
+    {
+      "type": "text",
+      "id": "pattern_asset",
+      "label": "Bottom pattern strip fallback (theme file)"
+    },
+    {
+      "type": "range",
+      "id": "pattern_height",
+      "label": "Pattern strip height",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 54
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 94
+    }
+  ],
+  "presets": [
+    {
+      "name": "Site footer",
+      "blocks": [
+        { "type": "links", "settings": { "heading": "Shop" } },
+        { "type": "links", "settings": { "heading": "About" } },
+        { "type": "info" },
+        { "type": "newsletter" }
+      ]
+    }
+  ]
+}
+{% endschema %}

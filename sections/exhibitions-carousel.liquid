@@ -21,7 +21,7 @@
       </div>
     {%- endif -%}
 
-    <exhibitions-carousel class="exhibitions__carousel">
+    <simple-carousel class="exhibitions__carousel">
       <button type="button" class="exhibitions__arrow exhibitions__arrow--prev" data-prev aria-label="Previous" hidden>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M16 10H4M4 10L9 5M4 10L9 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -109,84 +109,11 @@
       </button>
 
       <div class="exhibitions__dots" data-dots hidden></div>
-    </exhibitions-carousel>
+    </simple-carousel>
   </div>
 </div>
 
-{% javascript %}
-  if (!customElements.get('exhibitions-carousel')) {
-    class ExhibitionsCarousel extends HTMLElement {
-      connectedCallback() {
-        this.track = this.querySelector('[data-track]');
-        this.prev = this.querySelector('[data-prev]');
-        this.next = this.querySelector('[data-next]');
-        this.dots = this.querySelector('[data-dots]');
-        if (!this.track) return;
-
-        this.prev.addEventListener('click', () => this.go(this.index - 1));
-        this.next.addEventListener('click', () => this.go(this.index + 1));
-        this.track.addEventListener('scroll', () => this.update(), { passive: true });
-        this.resizeObserver = new ResizeObserver(() => this.layout());
-        this.resizeObserver.observe(this.track);
-        this.layout();
-      }
-
-      disconnectedCallback() {
-        this.resizeObserver?.disconnect();
-      }
-
-      get step() {
-        const card = this.track.children[0];
-        if (!card) return 1;
-        const gap = parseFloat(getComputedStyle(this.track).columnGap) || 0;
-        return card.getBoundingClientRect().width + gap;
-      }
-
-      get index() {
-        return Math.round(this.track.scrollLeft / this.step);
-      }
-
-      layout() {
-        const cards = this.track.children.length;
-        const visible = Math.max(1, Math.round((this.track.clientWidth + 1) / this.step));
-        this.pages = Math.max(1, cards - visible + 1);
-        const scrollable = this.pages > 1;
-
-        this.prev.hidden = !scrollable;
-        this.next.hidden = !scrollable;
-        this.dots.hidden = !scrollable;
-
-        this.dots.replaceChildren(
-          ...Array.from({ length: scrollable ? this.pages : 0 }, (_, i) => {
-            const dot = document.createElement('button');
-            dot.type = 'button';
-            dot.className = 'exhibitions__dot';
-            dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
-            dot.addEventListener('click', () => this.go(i));
-            return dot;
-          })
-        );
-        this.update();
-      }
-
-      go(i) {
-        const target = Math.min(Math.max(i, 0), this.pages - 1);
-        this.track.scrollTo({ left: target * this.step, behavior: 'smooth' });
-      }
-
-      update() {
-        const current = Math.min(this.index, this.pages - 1);
-        Array.from(this.dots.children).forEach((dot, i) => {
-          dot.setAttribute('aria-current', i === current ? 'true' : 'false');
-        });
-        this.prev.disabled = current <= 0;
-        this.next.disabled = current >= this.pages - 1;
-      }
-    }
-
-    customElements.define('exhibitions-carousel', ExhibitionsCarousel);
-  }
-{% endjavascript %}
+<script src="{{ 'simple-carousel.js' | asset_url }}" type="module" defer></script>
 
 {% stylesheet %}
   .exhibitions__inner {
@@ -396,7 +323,7 @@
     }
   }
 
-  .exhibitions__dot {
+  .exhibitions__dots .simple-carousel__dot {
     width: 7px;
     height: 7px;
     padding: 0;

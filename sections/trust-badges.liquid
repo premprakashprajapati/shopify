@@ -1,0 +1,198 @@
+{%- assign s = section.settings -%}
+
+<div class="section-background color-{{ s.color_scheme }}"></div>
+<div
+  class="trust-badges section section--page-width spacing-style color-{{ s.color_scheme }}"
+  style="
+    {% render 'spacing-padding', settings: s %}
+    --trust-divider: {{ s.divider_color }};
+  "
+>
+  <div class="trust-badges__inner{% if s.show_divider %} trust-badges__inner--divider{% endif %}">
+    <ul class="trust-badges__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign badge = block.settings -%}
+        <li class="trust-badges__item" {{ block.shopify_attributes }}>
+          <div class="trust-badges__icon">
+            {%- if badge.icon != blank -%}
+              {{ badge.icon | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}
+            {%- elsif badge.icon_asset != blank -%}
+              <img src="{{ badge.icon_asset | asset_url }}" alt="" width="44" height="44" loading="lazy">
+            {%- endif -%}
+          </div>
+          <div class="trust-badges__text">
+            {%- if badge.title != blank -%}
+              <p class="trust-badges__title">{{ badge.title }}</p>
+            {%- endif -%}
+            {%- if badge.text != blank -%}
+              <p class="trust-badges__subtitle">{{ badge.text }}</p>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .trust-badges__inner--divider {
+    padding-bottom: 46px;
+    border-bottom: 2px solid var(--trust-divider);
+  }
+
+  .trust-badges__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    justify-items: center;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .trust-badges__item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .trust-badges__icon {
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .trust-badges__title {
+    margin: 0 0 6px;
+    font-family: var(--font-body--family);
+    font-size: 1.0625rem;
+    letter-spacing: 0.08em;
+    color: #1f2937;
+  }
+
+  .trust-badges__subtitle {
+    margin: 0;
+    font-family: var(--font-body--family);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    color: #6b7280;
+  }
+
+  @media screen and (max-width: 749px) {
+    .trust-badges__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      justify-items: start;
+    }
+
+    .trust-badges__item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .trust-badges__title {
+      font-size: 0.9375rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Trust badges",
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "icon_asset",
+          "label": "Fallback icon (theme file)",
+          "info": "File name from the theme's assets folder. Used only when no icon is selected above."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Badge title"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Short description"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "label": "Show divider below",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider color",
+      "default": "#f4f1e6"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust badges",
+      "blocks": [
+        { "type": "badge" },
+        { "type": "badge" },
+        { "type": "badge" },
+        { "type": "badge" }
+      ]
+    }
+  ]
+}
+{% endschema %}
