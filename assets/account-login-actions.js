@@ -31,4 +31,4 @@ class AccountLoginActions extends HTMLElement {
 
 if (!customElements.get('account-login-actions')) {
   customElements.define('account-login-actions', AccountLoginActions);
-}
+} 
