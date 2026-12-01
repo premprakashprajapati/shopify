@@ -2560,7 +2560,7 @@
                       "settings": {
                         "size": "pixel",
                         "percent_size": 100,
-                        "pixel_size": 230,
+                        "pixel_size": 232,
                         "custom_mobile_size": true,
                         "size_mobile": "pixel",
                         "percent_size_mobile": 100,
@@ -2873,7 +2873,7 @@
                       "settings": {
                         "size": "pixel",
                         "percent_size": 100,
-                        "pixel_size": 230,
+                        "pixel_size": 232,
                         "custom_mobile_size": true,
                         "size_mobile": "pixel",
                         "percent_size_mobile": 100,
@@ -3186,7 +3186,7 @@
                       "settings": {
                         "size": "pixel",
                         "percent_size": 100,
-                        "pixel_size": 230,
+                        "pixel_size": 232,
                         "custom_mobile_size": true,
                         "size_mobile": "pixel",
                         "percent_size_mobile": 100,
