@@ -11,6 +11,10 @@
       assign ratio = '4 / 5'
     when 'adapt'
       assign ratio = block_settings.image.aspect_ratio
+      if block_settings.image == blank and block_settings.image_asset != blank
+        # Theme-file images keep their natural proportions
+        assign ratio = 'auto'
+      endif
   endcase
 
   if ratio == 0 or ratio == null
@@ -53,6 +57,16 @@
         style: image_border_style,
         sizes: sizes
     }}
+  {%- elsif block_settings.image_asset != blank -%}
+    <img
+      src="{{ block_settings.image_asset | asset_url }}"
+      alt=""
+      class="image-block__image border-style"
+      style="{{ image_border_style }}"
+      width="1200"
+      height="1200"
+      loading="lazy"
+    >
   {%- else -%}
     <div class="placeholder-image border-style size-style" style="{{ image_border_style }}">
       {{ 'detailed-apparel-1' | placeholder_svg_tag: 'hero__image' }}
@@ -118,6 +132,12 @@
       "type": "image_picker",
       "id": "image",
       "label": "t:settings.image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Fallback image (theme file)",
+      "info": "File name from the theme's assets folder. Used only when no image is selected above."
     },
     {
       "type": "url",
