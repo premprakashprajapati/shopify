@@ -284,6 +284,13 @@
       "visible_if": "{{ section.settings.background_media == 'image' }}"
     },
     {
+      "type": "text",
+      "id": "background_image_asset",
+      "label": "Fallback background image (theme file)",
+      "info": "File name from the theme's assets folder. Used only when no image is selected above.",
+      "visible_if": "{{ section.settings.background_media == 'image' }}"
+    },
+    {
       "type": "select",
       "id": "background_image_position",
       "label": "t:settings.image_position",
