@@ -1561,69 +1561,10 @@
             "copyright",
             "spacer"
           ]
-        },
-        "pattern": {
-          "type": "group",
-          "name": "Pattern strip",
-          "settings": {
-            "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 0,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "inherit_color_scheme": true,
-            "color_scheme": "",
-            "background_media": "image",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "toggle_overlay": false,
-            "overlay_color": "#00000026",
-            "overlay_style": "solid",
-            "gradient_direction": "to top",
-            "link": "",
-            "open_in_new_tab": false,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0,
-            "background_image_asset": "footer-pattern.jpg"
-          },
-          "blocks": {
-            "spacer": {
-              "type": "spacer",
-              "name": "Strip height",
-              "settings": {
-                "size": "pixel",
-                "percent_size": 100,
-                "pixel_size": 56,
-                "custom_mobile_size": false,
-                "size_mobile": "pixel",
-                "percent_size_mobile": 100,
-                "pixel_size_mobile": 56
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "spacer"
-          ]
         }
       },
       "block_order": [
-        "artwork",
-        "pattern"
+        "artwork"
       ],
       "settings": {
         "section_width": "full-width",
